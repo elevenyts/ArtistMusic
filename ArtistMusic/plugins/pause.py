@@ -19,7 +19,7 @@ from pyrogram import filters, types
 from pyrogram.errors import ChatSendPlainForbidden, ChatWriteForbidden
 
 from ArtistMusic import tune, app, db, lang
-from ArtistMusic.helpers import buttons, can_manage_vc
+from ArtistMusic.helpers import buttons, can_manage_vc, get_requester
 
 logger = logging.getLogger(__name__)
 
@@ -58,7 +58,7 @@ async def _pause(_, m: types.Message):
     await tune.pause(chat_id)
     try:
         await m.reply_text(
-            f"Paused by {m.from_user.mention}",
+            f"Paused by {get_requester(m).mention}",
             reply_markup=buttons.controls(chat_id),
         )
     except (ChatSendPlainForbidden, ChatWriteForbidden):

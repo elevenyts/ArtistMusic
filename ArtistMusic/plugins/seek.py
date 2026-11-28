@@ -19,7 +19,7 @@ import asyncio
 from pyrogram import filters, types
 
 from ArtistMusic import tune, app, db, lang, queue
-from ArtistMusic.helpers import can_manage_vc
+from ArtistMusic.helpers import can_manage_vc, get_requester
 
 
 AUTO_DELETE_AFTER = 5  # seconds after which seek messages are deleted
@@ -96,7 +96,7 @@ async def _seek(_, m: types.Message):
         _ts = f"{_t//60:02d}:{_t%60:02d}"
         _dir = ">> ꜰᴏʀᴡᴀʀᴅᴇᴅ" if stype == "forward" else "▢ ʀᴇᴡɪɴᴅᴇᴅ"
         await sent.edit_text(
-            f"<blockquote><b>{_dir}</b>\n\n⏱  ᴅᴜʀᴀᴛɪᴏɴ ╌ {_ts}\n👤  ʙʏ ╌ {m.from_user.mention}</blockquote>"
+            f"<blockquote><b>{_dir}</b>\n\n⏱  ᴅᴜʀᴀᴛɪᴏɴ ╌ {_ts}\n👤  ʙʏ ╌ {get_requester(m).mention}</blockquote>"
         )
     else:
         await sent.edit_text("Failed to seek!")

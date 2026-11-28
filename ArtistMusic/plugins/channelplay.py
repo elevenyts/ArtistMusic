@@ -18,6 +18,7 @@ from pyrogram.enums import ChatMembersFilter, ChatMemberStatus, ChatType
 from pyrogram.types import Message
 
 from ArtistMusic import app, config, db
+from ArtistMusic.helpers import is_anon_admin
 
 
 @app.on_message(filters.command(["channelplay"]) & filters.group & ~app.bl_users)
@@ -29,14 +30,17 @@ async def channelplay_command(_, m: Message):
     except Exception:
         pass
     
-    # Check if from_user exists (not sent by channel/anonymous admin)
-    if not m.from_user:
-        return await m.reply_text("❌ ᴛʜɪꜱ ᴄᴏᴍᴍᴀɴᴅ ᴄᴀɴɴᴏᴛ ʙᴇ ᴜꜱᴇᴅ ʙʏ ᴄʜᴀɴɴᴇʟꜱ ᴏʀ ᴀɴᴏɴʏᴍᴏᴜꜱ ᴀᴅᴍɪɴꜱ.")
-    
-    # Check if user is admin
-    member = await app.get_chat_member(m.chat.id, m.from_user.id)
-    if member.status not in [ChatMemberStatus.ADMINISTRATOR, ChatMemberStatus.OWNER]:
-        return await m.reply_text("❌ ᴏɴʟʏ ᴀᴅᴍɪɴꜱ ᴄᴀɴ ᴜꜱᴇ ᴛʜɪꜱ ᴄᴏᴍᴍᴀɴᴅ.")
+    anon_admin = is_anon_admin(m)
+
+    # Channels (and anything that is not a real/anonymous admin) are rejected
+    if not m.from_user and not anon_admin:
+        return await m.reply_text("❌ ᴛʜɪꜱ ᴄᴏᴍᴍᴀɴᴅ ᴄᴀɴɴᴏᴛ ʙᴇ ᴜꜱᴇᴅ ʙʏ ᴄʜᴀɴɴᴇʟꜱ.")
+
+    # Check if user is admin (anonymous admins are admins by definition)
+    if not anon_admin:
+        member = await app.get_chat_member(m.chat.id, m.from_user.id)
+        if member.status not in [ChatMemberStatus.ADMINISTRATOR, ChatMemberStatus.OWNER]:
+            return await m.reply_text("❌ ᴏɴʟʏ ᴀᴅᴍɪɴꜱ ᴄᴀɴ ᴜꜱᴇ ᴛʜɪꜱ ᴄᴏᴍᴍᴀɴᴅ.")
 
     if len(m.command) < 2:
         return await m.reply_text(
@@ -113,6 +117,13 @@ async def channelplay_command(_, m: Message):
             return await m.reply_text(
                 "❌ ᴄᴏᴜʟᴅ ɴᴏᴛ ꜰɪɴᴅ ᴄʜᴀɴɴᴇʟ ᴏᴡɴᴇʀ.\n\n"
                 "ᴍᴀᴋᴇ ꜱᴜʀᴇ ᴛʜᴇ ʙᴏᴛ ʜᴀꜱ ᴘᴇʀᴍɪꜱꜱɪᴏɴ ᴛᴏ ᴠɪᴇᴡ ᴄʜᴀɴɴᴇʟ ᴀᴅᴍɪɴꜱ."
+            )
+
+        if anon_admin:
+            # Channel ownership can't be verified for an anonymous admin
+            return await m.reply_text(
+                "❌ ᴀɴᴏɴʏᴍᴏᴜꜱ ᴀᴅᴍɪɴ ᴄᴀɴ'ᴛ ᴘʀᴏᴠᴇ ᴄʜᴀɴɴᴇʟ ᴏᴡɴᴇʀꜱʜɪᴘ.\n\n"
+                "ᴜꜱᴇ `/channelplay linked` ᴏʀ ᴛᴜʀɴ ᴏꜰꜰ ᴀɴᴏɴʏᴍᴏᴜꜱ ᴍᴏᴅᴇ ꜰᴏʀ ᴛʜɪꜱ ᴄᴏᴍᴍᴀɴᴅ."
             )
 
         if owner_id != m.from_user.id:

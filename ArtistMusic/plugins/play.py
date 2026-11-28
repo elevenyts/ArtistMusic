@@ -21,6 +21,7 @@ from pyrogram.errors import FloodWait, MessageIdInvalid, MessageDeleteForbidden,
 from ArtistMusic import tune, app, config, db, lang, queue, tg, yt
 from ArtistMusic.helpers import buttons, utils
 from ArtistMusic.helpers._play import checkUB
+from ArtistMusic.helpers._admins import get_requester
 import asyncio
 import html
 import logging
@@ -285,7 +286,10 @@ async def play_hndlr(
         return
     _anim_start = asyncio.get_running_loop().time()
 
-    mention = m.from_user.mention
+    # Anonymous admin has no from_user -> use safe fallbacks
+    _requester = get_requester(m)
+    mention = _requester.mention
+    requester_id = _requester.id
     media = tg.get_media(m.reply_to_message) if m.reply_to_message else None
     tracks = []
     file = None  # Initialize file variable
@@ -358,7 +362,7 @@ async def play_hndlr(
         await utils.play_log(m, file.title, file.duration)
 
     file.user = mention
-    file.user_id = m.from_user.id
+    file.user_id = requester_id
     if force:
         queue.force_add(chat_id, file)
     else:
@@ -375,7 +379,7 @@ async def play_hndlr(
                     file.url,
                     file.title,
                     file.duration,
-                    m.from_user.mention,
+                    mention,
                 ),
                 # Single "Play Now" button -> plays this queued track immediately
                 reply_markup=queue_play_now(chat_id, file.id),

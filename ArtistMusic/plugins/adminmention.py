@@ -97,7 +97,10 @@ async def mention_admins(_, message: types.Message):
 
         # Send the reply
         try:
-            await message.reply_text(reply_msg, disable_web_page_preview=True)
+            await message.reply_text(
+                reply_msg,
+                link_preview_options=types.LinkPreviewOptions(is_disabled=True),
+            )
         except Exception as e:
             await message.reply_text(
                 "<blockquote>❌ Failed to send admin notification.</blockquote>"

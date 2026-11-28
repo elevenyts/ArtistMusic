@@ -88,12 +88,16 @@ class Utilities:
     ) -> None:
         if m.chat.id == app.logger:
             return
+        from ArtistMusic.helpers._admins import get_requester
+        _req = get_requester(m)
+        _uid = _req.id
+        _umention = _req.mention
         _text = m.lang["play_log"].format(
             app.name,
             m.chat.id,
             m.chat.title,
-            m.from_user.id,
-            m.from_user.mention,
+            _uid,
+            _umention,
             m.link,
             title,
             duration,

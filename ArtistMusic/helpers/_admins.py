@@ -15,11 +15,41 @@
 # ==========================================================
 
 from functools import wraps
+from types import SimpleNamespace
 
 from pyrogram import StopPropagation, enums, types
 from pyrogram.errors import ChatSendPlainForbidden, ChatWriteForbidden
 
 from ArtistMusic import app, db
+
+
+ANON_ADMIN_NAME = "ᴧηση ᴧᴅϻɪη"
+
+
+def is_anon_admin(m) -> bool:
+    """
+    True when a message was sent by an admin using "Remain Anonymous"
+    (i.e. "as the group itself"). Telegram then sends from_user=None and
+    sender_chat = the group. Only real admins can do this, so it's trusted.
+    A channel posting into the group has a different sender_chat.id and is
+    NOT treated as an anonymous admin.
+    """
+    if not isinstance(m, types.Message):
+        return False
+    sc = getattr(m, "sender_chat", None)
+    return bool(not m.from_user and sc and sc.id == m.chat.id)
+
+
+def get_requester(m):
+    """Return an object with .id and .mention for the person who ran a command."""
+    if m.from_user:
+        return m.from_user
+    return SimpleNamespace(
+        id=m.chat.id,
+        mention=ANON_ADMIN_NAME,
+        first_name=ANON_ADMIN_NAME,
+        username=None,
+    )
 
 
 def admin_check(func):
@@ -33,6 +63,9 @@ def admin_check(func):
                     return
             else:
                 return await update.answer(text, show_alert=True)
+
+        if is_anon_admin(update):
+            return await func(_, update, *args, **kwargs)
 
         if not update.from_user:
             return
@@ -68,6 +101,9 @@ def can_manage_vc(func):
             if isinstance(update, types.Message)
             else update.message.chat.id
         )
+
+        if is_anon_admin(update):
+            return await func(_, update, *args, **kwargs)
 
         if not update.from_user:
             return

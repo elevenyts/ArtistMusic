@@ -20,6 +20,7 @@ from pyrogram import enums, errors, types
 
 from ArtistMusic import app, config, db, queue, yt
 from ArtistMusic.core.mongo import NoAssistantAvailable
+from ArtistMusic.helpers._admins import is_anon_admin
 
 
 def checkUB(play):
@@ -34,7 +35,12 @@ def checkUB(play):
             except Exception:
                 return None
         
-        if not m.from_user:
+        # Anonymous admin = message sent "as the group itself":
+        # from_user is None and sender_chat is this very chat.
+        # Telegram only lets real admins do that, so we trust it.
+        anon_admin = is_anon_admin(m)
+
+        if not m.from_user and not anon_admin:
             await safe_reply(m.lang["play_user_invalid"])
             return
 
@@ -72,7 +78,7 @@ def checkUB(play):
 
         play_mode = await db.get_play_mode(m.chat.id)
         force_admin = await db.get_force_mode(m.chat.id)
-        if play_mode or (force and force_admin):
+        if (play_mode or (force and force_admin)) and not anon_admin:
             adminlist = await db.get_admins(m.chat.id)
             if (
                 m.from_user.id not in adminlist

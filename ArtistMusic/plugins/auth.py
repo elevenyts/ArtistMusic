@@ -19,7 +19,7 @@ import time
 from pyrogram import filters, types
 
 from ArtistMusic import app, db, lang
-from ArtistMusic.helpers import admin_check, is_admin, utils
+from ArtistMusic.helpers import admin_check, is_admin, is_anon_admin, utils
 
 
 @app.on_message(filters.command(["auth", "unauth"]) & filters.group & ~app.bl_users)
@@ -75,15 +75,16 @@ async def _admincache(_, m: types.Message):
     except Exception:
         pass
     
-    # Check if message is from anonymous admin
-    if not m.from_user:
+    # Anonymous admins are allowed too (cooldown is tracked per chat for them)
+    if not m.from_user and not is_anon_admin(m):
         return
-    
-    if m.from_user.id in rel_hist:
-        if time.time() < rel_hist[m.from_user.id]:
+
+    _key = m.from_user.id if m.from_user else m.chat.id
+    if _key in rel_hist:
+        if time.time() < rel_hist[_key]:
             return await utils.safe_text(m, m.lang["admin_cache_wait"])
 
-    rel_hist[m.from_user.id] = time.time() + 600
+    rel_hist[_key] = time.time() + 600
     sent = await utils.safe_text(m, m.lang["admin_cache_reloading"])
     await db.get_admins(m.chat.id, reload=True)
     if not await utils.safe_edit(sent, m.lang["admin_cache_reloaded"]):

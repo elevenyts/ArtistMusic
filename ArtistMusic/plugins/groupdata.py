@@ -15,7 +15,7 @@
 # ==========================================================
 from pyrogram import Client, filters
 from pyrogram.enums import ChatType, ParseMode, ChatMemberStatus, ChatMembersFilter
-from pyrogram.types import Message
+from pyrogram.types import LinkPreviewOptions, Message
 
 from ArtistMusic import app
 
@@ -136,7 +136,7 @@ async def group_data_handler(client: Client, message: Message):
         await message.reply_text(
             response,
             parse_mode=ParseMode.HTML,
-            disable_web_page_preview=True
+            link_preview_options=LinkPreviewOptions(is_disabled=True)
         )
         
     except Exception as e:

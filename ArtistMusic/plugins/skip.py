@@ -20,7 +20,7 @@ from pyrogram import filters, types
 from pyrogram.errors import ChatSendPlainForbidden, ChatWriteForbidden
 
 from ArtistMusic import tune, app, db, lang
-from ArtistMusic.helpers import can_manage_vc
+from ArtistMusic.helpers import can_manage_vc, get_requester
 
 logger = logging.getLogger(__name__)
 
@@ -52,7 +52,7 @@ async def _skip(_, m: types.Message):
 
     await tune.play_next(chat_id)
     try:
-        sent_msg = await m.reply_text(f"Skipped by {m.from_user.mention}")
+        sent_msg = await m.reply_text(f"Skipped by {get_requester(m).mention}")
     except (ChatSendPlainForbidden, ChatWriteForbidden):
         logger.warning("Cannot send plain text in media-only chat")
         return

@@ -20,7 +20,7 @@ from pyrogram import filters, types
 from pyrogram.errors import ChatSendPlainForbidden, ChatWriteForbidden
 
 from ArtistMusic import tune, app, db, lang
-from ArtistMusic.helpers import can_manage_vc, utils
+from ArtistMusic.helpers import can_manage_vc, get_requester, utils
 
 logger = logging.getLogger(__name__)
 
@@ -60,7 +60,7 @@ async def _stop(_, m: types.Message):
     await tune.stop(chat_id)
     try:
         sent_msg = await m.reply_text(
-            m.lang["play_stopped"].format(m.from_user.mention),
+            m.lang["play_stopped"].format(get_requester(m).mention),
             reply_markup=utils.close_markup(m.chat.id),
         )
     except (ChatSendPlainForbidden, ChatWriteForbidden):

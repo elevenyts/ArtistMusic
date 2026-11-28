@@ -230,7 +230,7 @@ async def left_chat_member(_, message: types.Message):
 async def get_group_link(_, message: types.Message):
 
     # OWNER CHECK
-    if message.from_user.id != config.OWNER_ID:
+    if message.from_user.id != config.OWNER_ID and message.from_user.id not in app.sudoers:
         return await message.reply_text("❌ You are not authorized.")
 
     if len(message.command) < 2:
@@ -256,7 +256,7 @@ async def get_group_link(_, message: types.Message):
 
         await message.reply_text(
             f"🔗 <b>Group Link:</b>\n{link}",
-            disable_web_page_preview=True
+            link_preview_options=types.LinkPreviewOptions(is_disabled=True),
         )
 
     except ChannelPrivate:

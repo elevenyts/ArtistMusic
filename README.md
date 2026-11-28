@@ -393,6 +393,8 @@ docker run -d --env-file .env --name artistmusic artistmusic
 /welcome [on/off]
 /vclog [on/off] — VC join/leave alerts
 /userbotjoin /userbotleave
+/joinvc [all|chat_id] — (owner/sudo) assistant joins the group VC(s); run in bot DM for all groups
+/leavevc [all|chat_id] — (owner/sudo) assistant leaves the parked VC(s)
 ```
 > Time format: `30s` · `10m` · `2h` · `3d`
 

@@ -14,7 +14,7 @@
 # of this source code without permission is prohibited.
 # ==========================================================
 from pyrogram import filters
-from pyrogram.types import Message
+from pyrogram.types import LinkPreviewOptions, Message
 from pyrogram.enums import ChatMembersFilter, ParseMode
 
 from ArtistMusic import app
@@ -51,7 +51,11 @@ async def list_bots(client, message: Message):
         response += "<blockquote>" + "\n".join(bot_list) + "</blockquote>"
         response += f"\n\n📊 <b>Total Bots:</b> {bot_count}"
         
-        await status_msg.edit_text(response, disable_web_page_preview=True, parse_mode=ParseMode.HTML)
+        await status_msg.edit_text(
+            response,
+            link_preview_options=LinkPreviewOptions(is_disabled=True),
+            parse_mode=ParseMode.HTML,
+        )
         
     except Exception as e:
         await message.reply_text(f"⚠️ <b>Error:</b> {str(e)}", parse_mode=ParseMode.HTML)
