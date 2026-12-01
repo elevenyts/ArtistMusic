@@ -38,7 +38,6 @@ if sys.platform != "win32":
 
 from ArtistMusic import (tasks, tune, app, config, db,
                    logger, stop, userbot, yt)
-from ArtistMusic.core.ownersync import resolve_extra_owners, sync_loop
 from ArtistMusic.plugins import all_modules
 from ArtistMusic.Artistbots import all_modules as artistbots_modules
 
@@ -113,16 +112,12 @@ async def main():
         # Step 3: Connect to MongoDB database
         await db.connect()
 
-        # Step 3.1: Extra owners from the website (fallback: last list saved in DB)
-        extra = await resolve_extra_owners()
-        if extra:
-            app.apply_extra_owners(extra)
-            logger.info(f"👑 Extra owners loaded: {len(app.extra_owners)}")
-
         # Step 4: Start the main bot client
         await app.boot()
         
-        # Step 5: Start assistant/userbot clients (for joining voice chats)
+        # Step 5: Start assistant/userbot clients (for joining voice chats).
+        # Extra-owner loading + the owner-sync background loop now live
+        # inside Userbot.boot() (moved from core/ownersync.py).
         await userbot.boot()
         
         # Step 6: Initialize voice call handler
@@ -156,8 +151,6 @@ async def main():
         app.bl_users.update(await db.get_blacklisted())  # Add blacklisted users to filter
         logger.info(f"👑 Loaded {len(app.sudoers)} sudo users.")
 
-        # Keep owner IDs in sync with the website (no redeploy needed to change them)
-        tasks.append(asyncio.create_task(sync_loop()))
         logger.info("\n🎉 Bot started successfully! Ready to play music! 🎵\n")
 
         # Step 9: Keep the bot running (press Ctrl+C to stop)
