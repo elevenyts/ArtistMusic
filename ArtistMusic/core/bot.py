@@ -72,6 +72,7 @@ class Bot(pyrogram.Client):
         )
 
         self.owner: int = config.OWNER_ID
+        self.extra_owners: set = set()
         self.logger: int = config.LOGGER_ID
         self.bl_users: MutableUserFilter = MutableUserFilter()
         self.sudoers: set = {self.owner}  # Set of sudo user IDs

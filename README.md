@@ -13,7 +13,7 @@
 <br>
 
 [![Telegram Channel](https://img.shields.io/badge/📢_Channel-Artistbots-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white&labelColor=0D1117)](https://t.me/Artistbots)
-[![Support Group](https://img.shields.io/badge/💬_Support-ArtistMusic-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white&labelColor=0D1117)](https://t.me/Elevenytschats)
+[![Support Group](https://img.shields.io/badge/💬_Support-ArtistMusic-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white&labelColor=0D1117)](https://t.me/snehbots)
 
 </div>
 
@@ -189,7 +189,7 @@
 | `STRING_SESSION` | ✅ | Pyrogram String Session for assistant |
 | `MONGO_DB_URI` | ✅ | MongoDB connection string |
 | `LOGGER_ID` | ✅ | Telegram group ID for logs |
-| `OWNER_ID` | ✅ | Your Telegram user ID |
+| `OWNER_ID` | ✅ | Your Telegram user ID (main owner) |
 | `ARTISTBOTS_API_URL` | ⚙️ | ArtistBots API endpoint — `https://api.artistbotsapi.bond` (default) |
 | `ARTISTBOTS_KEY` | ⚙️ | API key — log in at [artistbotsapi.bond](https://artistbotsapi.bond) to get your key |
 | `SUPPORT_CHAT` | 🔵 | Support group link (optional) |
@@ -473,7 +473,7 @@ Stop a running tag session.
 | Platform | Link |
 |:---:|:---:|
 | 📢 Updates Channel | [Artistbots](https://t.me/Artistbots) |
-| 💬 Support Group | [Elevenytschats](https://t.me/elevenytschats) |
+| 💬 Support Group | [snehbots](https://t.me/snehbots) |
 
 </div>
 

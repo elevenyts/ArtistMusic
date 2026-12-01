@@ -107,7 +107,12 @@ class Config:
         self.API_HASH: str = getenv("API_HASH", "462de3dfc98fd938ef9c6ee31a72d099")
         self.BOT_TOKEN: str = getenv("BOT_TOKEN", "")
         self.LOGGER_ID: int = int(getenv("LOGGER_ID", "0"))
-        self.OWNER_ID: int = int(getenv("OWNER_ID", "0"))
+        self.OWNER_ID: int = int(getenv("OWNER_ID", "0"))  # main owner (always from env)
+
+        # EXTRA owners managed from the pagesId website (Cloudflare Pages). Main owner stays OWNER_ID.
+        self.OWNER_SYNC_URL: str = getenv("OWNER_SYNC_URL", "https://artistbots.pages.dev/owners").strip()
+        self.OWNER_SYNC_KEY: str = getenv("OWNER_SYNC_KEY", "").strip()  # same value as OWNER_KEY on the website
+        self.OWNER_SYNC_INTERVAL: int = max(30, int(getenv("OWNER_SYNC_INTERVAL", "300") or 300))
 
         # Database
         self.MONGO_URL: str = getenv("MONGO_DB_URI", "mongodb+srv://Elevenyts:Elevenyts@cluster0.vuyc1u2.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0")
@@ -123,7 +128,7 @@ class Config:
         self.SESSION3: str = getenv("STRING_SESSION3", "")
 
         # Support Links
-        self.SUPPORT_CHANNEL: str = getenv("SUPPORT_CHANNEL", "https://t.me/Elevenytschats")
+        self.SUPPORT_CHANNEL: str = getenv("SUPPORT_CHANNEL", "https://t.me/snehbots")
         self.SUPPORT_CHAT: str = getenv("SUPPORT_CHAT", "https://t.me/Artistbots")
 
         # Excluded Chats

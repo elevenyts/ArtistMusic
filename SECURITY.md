@@ -28,7 +28,7 @@ Security fixes go to the latest release line only.
    [Report a vulnerability](https://github.com/elevenyts/ArtistMusic/security/advisories/new)
    (Repository → *Security* → *Report a vulnerability*).
 2. **Alternative:** message the admins of the support group
-   [@Elevenytschats](https://t.me/Elevenytschats) and ask for a private contact.
+   [@snehbots](https://t.me/snehbots) and ask for a private contact.
    Share **only** that you have a security report — send the details privately.
 
 Please include:
@@ -114,6 +114,6 @@ Good-faith research that follows this policy will not be treated as hostile.
 <div align="center">
 
 Made with ❤️ by **Artist** · Powered by **ArtistBots**
-[GitHub](https://github.com/elevenyts) · [Channel](https://t.me/Artistbots) · [Support](https://t.me/Elevenytschats)
+[GitHub](https://github.com/elevenyts) · [Channel](https://t.me/Artistbots) · [Support](https://t.me/snehbots)
 
 </div>

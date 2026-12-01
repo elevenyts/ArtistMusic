@@ -230,7 +230,7 @@ async def left_chat_member(_, message: types.Message):
 async def get_group_link(_, message: types.Message):
 
     # OWNER CHECK
-    if message.from_user.id != config.OWNER_ID and message.from_user.id not in app.sudoers:
+    if not app.is_owner(message.from_user.id) and message.from_user.id not in app.sudoers:
         return await message.reply_text("❌ You are not authorized.")
 
     if len(message.command) < 2:

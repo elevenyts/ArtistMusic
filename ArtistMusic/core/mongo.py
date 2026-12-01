@@ -605,6 +605,16 @@ class MongoDB:
         doc = await self.cache.find_one({"_id": "sudoers"})
         return doc.get("user_ids", []) if doc else []
 
+    # OWNER METHODS (last good owner list from the website, used as fallback)
+    async def get_owners(self) -> list[int]:
+        doc = await self.cache.find_one({"_id": "owners"})
+        return [int(i) for i in doc.get("ids", [])] if doc else []
+
+    async def set_owners(self, ids: list[int]) -> None:
+        await self.cache.update_one(
+            {"_id": "owners"}, {"$set": {"ids": [int(i) for i in ids]}}, upsert=True
+        )
+
     # USER METHODS
     async def is_user(self, user_id: int) -> bool:
         return user_id in self.users

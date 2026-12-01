@@ -8,7 +8,9 @@ Sab platforms Docker use karte hain (ffmpeg install ho jata hai → music + anim
 | `BOT_TOKEN` | ✅ | @BotFather se bot token |
 | `STRING_SESSION` | ✅ | Assistant account ka Pyrogram v2 session |
 | `MONGO_DB_URI` | ✅ | MongoDB connection string |
-| `OWNER_ID` | ✅ | Aapki Telegram ID |
+| `OWNER_ID` | ✅ | Aapki Telegram ID (main owner) |
+| `OWNER_SYNC_KEY` | ⚪ | Wahi secret jo website me `OWNER_KEY` hai. Website ke `owners.json` ke IDs hidden extra owner banenge, redeploy nahi |
+| `OWNER_SYNC_URL` | ⚪ | Default `https://artistbots.pages.dev/owners` |
 | `LOGGER_ID` | ✅ | Logger group ID (`-100…`). **Song cache bhi isi se chalta hai** |
 | `ARTISTBOTS_KEY` | ✅ | ArtistBots API key. Log in at https://artistbotsapi.bond to get it |
 | `API_ID`, `API_HASH` | ✅ | my.telegram.org se |
@@ -26,7 +28,7 @@ Bot ko Logger group me add karke admin banao (cache ke liye file bhejne ki permi
 ```bash
 heroku create your-app-name
 heroku stack:set container
-heroku config:set BOT_TOKEN=... STRING_SESSION=... MONGO_DB_URI=... OWNER_ID=... LOGGER_ID=... ARTISTBOTS_KEY=... API_ID=... API_HASH=...
+heroku config:set BOT_TOKEN=... STRING_SESSION=... MONGO_DB_URI=... OWNER_ID=... OWNER_SYNC_KEY=... LOGGER_ID=... ARTISTBOTS_KEY=... API_ID=... API_HASH=...
 git push heroku main
 heroku ps:scale worker=1
 ```
@@ -40,7 +42,7 @@ heroku ps:scale worker=1
 ## Fly.io
 ```bash
 fly launch --no-deploy --copy-config
-fly secrets set BOT_TOKEN=... STRING_SESSION=... MONGO_DB_URI=... OWNER_ID=... LOGGER_ID=... ARTISTBOTS_KEY=... API_ID=... API_HASH=...
+fly secrets set BOT_TOKEN=... STRING_SESSION=... MONGO_DB_URI=... OWNER_ID=... OWNER_SYNC_KEY=... LOGGER_ID=... ARTISTBOTS_KEY=... API_ID=... API_HASH=...
 fly deploy
 ```
 

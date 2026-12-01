@@ -28,8 +28,13 @@ from ArtistMusic import tune, app, config, db, lang, userbot
 from ArtistMusic.helpers import format_exception, meval
 
 
-@app.on_message(filters.command(["eval", "exec"]) & filters.user(app.owner))
-@app.on_edited_message(filters.command(["eval", "exec"]) & filters.user(app.owner))
+_owner_only = filters.create(
+    lambda _, __, m: bool(m.from_user and app.is_owner(m.from_user.id))
+)
+
+
+@app.on_message(filters.command(["eval", "exec"]) & _owner_only)
+@app.on_edited_message(filters.command(["eval", "exec"]) & _owner_only)
 @lang.language()
 async def eval_handler(_, message: types.Message):
     # Auto-delete command message

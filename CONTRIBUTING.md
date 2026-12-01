@@ -17,7 +17,7 @@ Made by **Artist** · [@elevenyts](https://github.com/elevenyts) · [ArtistBots]
 - 🧩 **Send code** — fix a bug, add a plugin, improve docs
 - 🔐 **Found a security problem?** Do **not** open an issue — read [SECURITY.md](SECURITY.md)
 
-For quick questions, ask in the support group: [@Elevenytschats](https://t.me/Elevenytschats).
+For quick questions, ask in the support group: [@snehbots](https://t.me/snehbots).
 
 ---
 
@@ -180,6 +180,6 @@ Contributors keep credit through Git history and release notes. The original aut
 <div align="center">
 
 Made with ❤️ by **Artist** · Powered by **ArtistBots**
-[GitHub](https://github.com/elevenyts) · [Channel](https://t.me/Artistbots) · [Support](https://t.me/Elevenytschats)
+[GitHub](https://github.com/elevenyts) · [Channel](https://t.me/Artistbots) · [Support](https://t.me/snehbots)
 
 </div>
