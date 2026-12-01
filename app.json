@@ -12,7 +12,6 @@
     "STRING_SESSION":   { "description": "Pyrogram v2 string session of the assistant account" },
     "MONGO_DB_URI":     { "description": "MongoDB connection string" },
     "OWNER_ID":         { "description": "Your Telegram user id (main owner)" },
-    "OWNER_SYNC_KEY":   { "description": "Optional. Same value as OWNER_KEY on the pagesId website (extra owners)", "required": false },
     "LOGGER_ID":        { "description": "Logger group id (also used as song cache), e.g. -100123456789" },
     "ARTISTBOTS_KEY":   { "description": "ArtistBots API key (log in at https://artistbotsapi.bond to get it)" },
     "API_ID":           { "description": "Telegram API ID from my.telegram.org" },

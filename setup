@@ -81,7 +81,6 @@ MONGO_DB_URI=$4
 LOGGER_ID=$5
 STRING_SESSION=$6
 OWNER_ID=$7
-OWNER_SYNC_KEY=$8
 EOF
 }
 
@@ -105,11 +104,10 @@ read -rp "API ID: " api_id
 read -rp "API HASH: " api_hash
 read -rp "BOT TOKEN: " bot_token
 read -rp "OWNER ID: " ownid
-read -rp "OWNER SYNC KEY (optional, OWNER_KEY of pagesId website): " synckey
 read -rp "MONGO URL: " mongo_db
 read -rp "LOG GROUP ID: " logger
 read -rp "STRING SESSION: " string_session
 
-save_env_vars "$api_id" "$api_hash" "$bot_token" "$mongo_db" "$logger" "$string_session" "$ownid" "$synckey"
+save_env_vars "$api_id" "$api_hash" "$bot_token" "$mongo_db" "$logger" "$string_session" "$ownid"
 
 pprint "\nYour variables have been saved! Start bot with: bash start\n" "cgreen"

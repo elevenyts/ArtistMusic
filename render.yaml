@@ -15,8 +15,6 @@ services:
         sync: false
       - key: OWNER_ID
         sync: false
-      - key: OWNER_SYNC_KEY   # optional: extra owners from the pagesId website
-        sync: false
       - key: LOGGER_ID
         sync: false
       - key: ARTISTBOTS_KEY
