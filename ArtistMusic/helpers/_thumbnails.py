@@ -30,6 +30,7 @@ from ArtistMusic.helpers import Track
 
 SIZE = (1280, 720)
 BRAND_TEXT = "ArtistBots"
+WATERMARK_CORNER = "top-right"   # top-left | top-right | bottom-left | bottom-right
 WHITE = (255, 255, 255, 255)
 SOFT_WHITE = (255, 255, 255, 190)
 RED_COLOR = (230, 57, 53, 255)
@@ -150,7 +151,7 @@ class Thumbnail:
     async def generate(self, song: Track, size=SIZE) -> str:
         try:
             temp = f"cache/temp_{song.id}.jpg"
-            output = f"cache/{song.id}_v3.png"
+            output = f"cache/{song.id}_v4.jpg"
             if os.path.exists(output):
                 return output
             await self.save_thumb(temp, song.thumbnail)
@@ -166,60 +167,60 @@ class Thumbnail:
             return config.DEFAULT_THUMB
 
     # ------------------------------------------------------------------ helpers
-    def _background(self, cover: Image.Image, size):
-        """Blurred, darkened backdrop built from the cover itself."""
-        w, h = size
-        ratio = max(w / cover.width, h / cover.height)
-        bg = cover.resize((int(cover.width * ratio), int(cover.height * ratio)), Image.LANCZOS)
-        left, top = (bg.width - w) // 2, (bg.height - h) // 2
-        bg = bg.crop((left, top, left + w, top + h)).convert("RGB")
-        bg = bg.filter(ImageFilter.GaussianBlur(30))
-        bg = ImageEnhance.Color(bg).enhance(1.3)
-        bg = ImageEnhance.Brightness(bg).enhance(0.6)
-        bg = bg.convert("RGBA")
+    @staticmethod
+    def _strip_bars(img: Image.Image) -> Image.Image:
+        """Drop solid black letterbox bars (YouTube hqdefault is 4:3 with bars top/bottom)."""
+        g = img.convert("L")
+        w, h = g.size
+        thr = 12
 
-        # bottom fade so the text/progress area is always readable
-        fade = Image.new("L", (1, h), 0)
-        start = int(h * 0.68)
-        for y in range(start, h):
-            fade.putpixel((0, y), int(185 * ((y - start) / (h - start))))
-        shade = Image.new("RGBA", size, (0, 0, 0, 0))
-        shade.putalpha(fade.resize(size))
-        bg.alpha_composite(shade)
-        return bg
+        def dark_row(y):
+            return max(g.crop((0, y, w, y + 1)).getdata()) <= thr
 
-    def _draw_cover(self, bg: Image.Image, cover: Image.Image, accent):
-        # whole thumbnail (no crop), fitted into the big top box
-        max_w, max_h = 740, 400
-        scale = min(max_w / cover.width, max_h / cover.height)
-        aw, ah = int(cover.width * scale), int(cover.height * scale)
-        x, y = (SIZE[0] - (aw + 250)) // 2, 30 + (max_h - ah) // 2
-        radius = 44
+        top = 0
+        while top < h // 4 and dark_row(top):
+            top += 1
+        bottom = h
+        while bottom > h - h // 4 and dark_row(bottom - 1):
+            bottom -= 1
+        if top > 2 or (h - bottom) > 2:
+            return img.crop((0, top, w, bottom))
+        return img
 
-        shadow = Image.new("RGBA", bg.size, (0, 0, 0, 0))
-        ImageDraw.Draw(shadow).rounded_rectangle(
-            (x + 4, y + 16, x + aw + 4, y + ah + 16), radius=radius, fill=(0, 0, 0, 150))
-        bg.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(24)))
+    @staticmethod
+    def _to_16_9(img: Image.Image, size) -> Image.Image:
+        """Centre-crop to 16:9 (no blur, no padding), then resize to the output size."""
+        w, h = img.size
+        target = size[0] / size[1]
+        if w / h > target:            # too wide -> trim the sides
+            nw = int(h * target)
+            left = (w - nw) // 2
+            img = img.crop((left, 0, left + nw, h))
+        else:                         # too tall -> trim top/bottom
+            nh = int(w / target)
+            top = (h - nh) // 2
+            img = img.crop((0, top, w, top + nh))
+        return img.resize(size, Image.LANCZOS)
 
-        art = cover.resize((aw, ah), Image.LANCZOS).convert("RGBA")
-        bg.paste(art, (x, y), _rounded_mask((aw, ah), radius))
-        return x, y, aw, ah
-
-    def _draw_brand(self, bg: Image.Image, cy, x0=900):
-        """Bot-name watermark pill (red dot + name), right of the cover."""
-        text = BRAND_TEXT
-        draw = ImageDraw.Draw(bg, "RGBA")
-        tw = draw.textlength(text, font=self.brand_font)
-        pad_x, h, dot = 24, 52, 14
-        pw = int(tw + pad_x * 2 + dot + 12)
-        y0 = int(cy - h / 2)
-        layer = Image.new("RGBA", bg.size, (0, 0, 0, 0))
-        ImageDraw.Draw(layer).rounded_rectangle((x0, y0, x0 + pw, y0 + h), radius=h // 2,
-                                                fill=(255, 255, 255, 38), outline=(255, 255, 255, 80), width=2)
-        bg.alpha_composite(layer)
-        draw = ImageDraw.Draw(bg, "RGBA")
+    def _draw_watermark(self, img: Image.Image):
+        """Small bot-name watermark pill in one corner (see WATERMARK_CORNER)."""
+        img = img.convert("RGBA")
+        W, H = img.size
+        draw = ImageDraw.Draw(img, "RGBA")
+        tw = draw.textlength(BRAND_TEXT, font=self.tag_font)
+        pad_x, h, dot, margin = 14, 38, 10, 22
+        pw = int(tw + pad_x * 2 + dot + 8)
+        x0 = margin if "left" in WATERMARK_CORNER else W - margin - pw
+        y0 = margin if "top" in WATERMARK_CORNER else H - margin - h
+        layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        ImageDraw.Draw(layer).rounded_rectangle(
+            (x0, y0, x0 + pw, y0 + h), radius=h // 2, fill=(0, 0, 0, 120))
+        img.alpha_composite(layer)
+        draw = ImageDraw.Draw(img, "RGBA")
+        cy = y0 + h // 2
         draw.ellipse((x0 + pad_x, cy - dot // 2, x0 + pad_x + dot, cy + dot // 2), fill=RED_COLOR)
-        draw.text((x0 + pad_x + dot + 12, cy), text, font=self.brand_font, fill=WHITE, anchor="lm")
+        draw.text((x0 + pad_x + dot + 8, cy), BRAND_TEXT, font=self.tag_font, fill=WHITE, anchor="lm")
+        return img.convert("RGB")
 
     # --------------------------------------------------------------- main
     def _generate_sync(self, temp: str, output: str, song: Track, size=SIZE) -> str:
@@ -227,47 +228,10 @@ class Thumbnail:
             with Image.open(temp) as temp_img:
                 cover = temp_img.convert("RGB")
 
-            accent = _dominant_accent(cover)
-            bg = self._background(cover, size)
-            x, y, aw, ah = self._draw_cover(bg, cover, accent)
-            self._draw_brand(bg, y + ah // 2, x + aw + 40)
-            bg = bg.convert("RGB")
-            draw = ImageDraw.Draw(bg, "RGBA")
-
-            left, right = 50, size[0] - 67
-            full_w = right - left
-
-            channel = re.sub(r"\s+", " ", (song.channel_name or "Unknown Artist").strip())
-            title = re.sub(r"\s+", " ", (song.title or "Unknown Title").strip())
-            info = f"{channel} | {song.view_count}" if song.view_count else channel
-            ifont = self.info_font if _is_latin(info) else self.uni_small
-            tfont = self.title_font if _is_latin(title) else self.title_font_uni
-            tfont = _load_font(BOLD_FONTS if _is_latin(title) else UNICODE_FONTS, 38)
-
-            # title (single line, centred) + channel right under the thumbnail
-            mid = size[0] // 2
-            title = _fit_text(draw, title, tfont, full_w)
-            draw.text((mid + 2, 487), title, font=tfont, fill=(0, 0, 0, 130), anchor="mm")
-            draw.text((mid, 485), title, font=tfont, fill=WHITE, anchor="mm")
-
-            # controls: prev / pause / next
-            cx, cy = size[0] // 2, 568
-            px = cx - 120
-            draw.polygon([(px + 18, cy - 21), (px + 18, cy + 21), (px - 17, cy)], fill=WHITE)
-            draw.rounded_rectangle((cx - 17, cy - 24, cx - 4, cy + 24), radius=6, fill=WHITE)
-            draw.rounded_rectangle((cx + 4, cy - 24, cx + 17, cy + 24), radius=6, fill=WHITE)
-            nx = cx + 120
-            draw.polygon([(nx - 18, cy - 21), (nx - 18, cy + 21), (nx + 17, cy)], fill=WHITE)
-
-            # times + thin full-width progress line
-            dur = "LIVE" if song.is_live else str(song.duration or "--:--")
-            draw.text((left, 628), "00:00", font=self.time_font, fill=(255, 255, 255, 235), anchor="lm")
-            draw.text((right, 628), dur, font=self.time_font, fill=(255, 255, 255, 235), anchor="rm")
-            by = 665
-            draw.rounded_rectangle((left, by - 2, right, by + 2), radius=2, fill=(255, 255, 255, 235))
-            draw.rounded_rectangle((left, by - 2, left + 14, by + 2), radius=2, fill=accent + (255,))
-
-            bg.convert("RGB").save(output, quality=95)
+            cover = self._strip_bars(cover)
+            frame = self._to_16_9(cover, size)
+            frame = self._draw_watermark(frame)
+            frame.save(output, quality=95)
             try:
                 os.remove(temp)
             except OSError:

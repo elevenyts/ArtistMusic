@@ -13,9 +13,9 @@
 #   /tagall | /all | @all | /utag | /mention [text]
 #                                    - ONE command: tag everyone, 6 emojis per message,
 #                                      every emoji is a hidden mention of one member
-#   /gmtag /gntag /hitag /lifetag /shayari
+#   /gmtag /gntag /shayari
 #                                    - tag one member per message with a random line
-#   /ustop /tagstop /tagoff /gmstop /gnstop /histop /lifestop /shayarioff
+#   /ustop /tagstop /tagoff /cancel /gmstop /gnstop /shayarioff
 #                                    - stop the running tag session
 # ==========================================================
 
@@ -40,8 +40,6 @@ from ArtistMusic import app, db, logger
 from .funtag_messages import (
     GM_MESSAGES,
     GN_MESSAGES,
-    HI_MESSAGES,
-    QUOTES,
     SHAYARI,
 )
 
@@ -63,8 +61,8 @@ FUN_DELAY = 4         # seconds between single fun-tag messages
 active_tags: dict[int, str] = {}
 
 STOP_COMMANDS = [
-    "ustop", "tagstop", "tagoff",
-    "gmstop", "gnstop", "histop", "lifestop", "shayarioff",
+    "ustop", "tagstop", "tagoff", "cancel",
+    "gmstop", "gnstop", "shayarioff",
 ]
 
 _MD_BAD = re.compile(r"[\[\]\(\)\*_`~|\\]")
@@ -455,8 +453,6 @@ async def _fun_tag(client: Client, message: Message, session: str, pool: list):
 _FUN = {
     "gmtag": GM_MESSAGES,
     "gntag": GN_MESSAGES,
-    "hitag": HI_MESSAGES,
-    "lifetag": QUOTES,
     "shayari": SHAYARI,
 }
 

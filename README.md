@@ -414,15 +414,13 @@ docker run -d --env-file .env --name artistmusic artistmusic
 One command, five aliases. Every message carries **6 emojis** — each emoji is a hidden mention of one member, tap it to open that profile. FloodWait is handled automatically: the bot waits, **resends the same batch** (nobody is skipped) and slows down afterwards.
 
 ```
-/gmtag  /gntag  /hitag
-/lifetag  /shayari
+/gmtag  /gntag  /shayari
 ```
 Fun tags — one member per message with a random line.
 
 ```
-/tagstop  /tagoff  /ustop
-/gmstop /gnstop /histop
-/lifestop /shayarioff
+/tagstop  /tagoff  /ustop  /cancel
+/gmstop /gnstop /shayarioff
 ```
 Stop a running tag session.
 

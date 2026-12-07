@@ -73,7 +73,7 @@ class TgCall(PyTgCalls):
                 media=photo,
                 caption=caption,
                 reply_markup=reply_markup,
-                spoiler=True,
+                spoiler=False,
             )
         except errors.FloodWait as fw:
             await asyncio.sleep(fw.value + 1)
@@ -83,7 +83,7 @@ class TgCall(PyTgCalls):
                     media=photo,
                     caption=caption,
                     reply_markup=reply_markup,
-                    spoiler=True,
+                    spoiler=False,
                 )
             except Exception as e:
                 logger.error(f"Now Playing photo send failed after FloodWait for {chat_id}: {e}")

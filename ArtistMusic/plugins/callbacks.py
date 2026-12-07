@@ -518,14 +518,14 @@ async def _help(_, query: types.CallbackQuery):
 
 
 _LANG_NAMES = {
-    "en": "🇬🇧 English", "hi": "🇮🇳 Hindi", "te": "🇮🇳 Telugu",
+    "en": "🇬🇧 English", "hi": "🇮🇳 Hindi",
     "ko": "🇰🇷 Korean", "my": "🇲🇲 Myanmar", "id": "🇮🇩 Indonesian",
     "pt": "🇧🇷 Portuguese", "ar": "🇸🇦 Arabic", "es": "🇪🇸 Spanish",
     "fr": "🇫🇷 French", "ru": "🇷🇺 Russian", "de": "🇩🇪 German",
     "tr": "🇹🇷 Turkish", "bn": "🇧🇩 Bengali", "th": "🇹🇭 Thai",
     "vi": "🇻🇳 Vietnamese", "ja": "🇯🇵 Japanese", "zh": "🇨🇳 Chinese",
     "ur": "🇵🇰 Urdu", "fa": "🇮🇷 Persian",
-    "bho": "🇮🇳 Bhojpuri", "ne": "🇳🇵 Nepali",
+    "ne": "🇳🇵 Nepali",
 }
 
 

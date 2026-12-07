@@ -305,13 +305,13 @@ class YouTube:
 
         try:
             download_type = "video" if video else "audio"
-            logger.info(f"🚀 [API PRIMARY] Trying ArtistBots API for {video_id} (type: video, mode: {download_type})")
+            logger.info(f"🚀 [API PRIMARY] Trying ArtistBots API for {video_id} (type: {download_type})")
             
             # Prepare API parameters
             params = {
                 "url": video_id,
-                # always fetch the video form; /play still streams audio only (see calls.py)
-                "type": "video",
+                # audio requests fetch audio only; video requests fetch the video form
+                "type": "video" if video else "audio",
             }
             
             # Add API key if available

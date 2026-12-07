@@ -23,7 +23,6 @@ from ArtistMusic import db, logger
 lang_codes = {
     "en": "English 🇬🇧",
     "hi": "Hindi 🇮🇳",
-    "te": "Telugu 🇮🇳",
     "ko": "Korean 🇰🇷",
     "my": "Myanmar 🇲🇲",
     "id": "Indonesian 🇮🇩",
@@ -41,7 +40,6 @@ lang_codes = {
     "zh": "Chinese 🇨🇳",
     "ur": "Urdu 🇵🇰",
     "fa": "Persian 🇮🇷",
-    "bho": "Bhojpuri 🇮🇳",
     "ne": "Nepali 🇳🇵",
 }
 
