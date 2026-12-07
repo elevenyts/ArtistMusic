@@ -96,7 +96,7 @@ Every `.py` file here is loaded automatically at startup.
 | Area | Files (commands) |
 |---|---|
 | **Playback** | `play.py` (play / vplay / cplay + force variants), `pause.py`, `resume.py`, `skip.py`, `stop.py` (`/end`, `/stop`), `seek.py`, `loop.py`, `shuffle.py`, `queue.py`, `autoplay.py`, `autoleave.py`, `channelplay.py` |
-| **Access control** | `auth.py` (`/auth`, `/unauth`, `/authlist`, `/reload`), `sudoers.py`, `blacklist.py`, `gban.py` |
+| **Access control** | `auth.py` (`/auth`, `/unauth`, `/authlist`, `/reload`), `sudoers.py`, `blacklist.py` |
 | **Owner & maintenance** | `broadcast.py`, `maintenance.py`, `restart.py` (`/restart`, `/logs`, `/update`, `/logger`), `eval.py` (`/eval`, `/exec`), `leave.py`, `groupdata.py` |
 | **Info & utility** | `start.py` (`/start`, `/help`, `/playmode`, `/settings`), `ping.py` (`/ping`, `/alive`), `stats.py`, `active.py` (`/ac`, `/activevc`), `bots.py` (`/bots`), `link.py`, `userid.py` (`/id`) |
 | **Events & background** | `callbacks.py` (button presses), `iquery.py` (inline queries), `new_chat.py` (bot added to / removed from a chat, `/link`), `adminmention.py` (`@admin` call), `misc.py` (maintenance-mode gate, voice-chat watcher, auto-leave and play-time background tasks) |
@@ -107,15 +107,13 @@ Every `.py` file here is also loaded automatically.
 
 | File | What it does |
 |---|---|
-| `actions.py` | `/ban` `/dban` `/sban` `/tban` `/mute` `/tmute` `/kick` `/kickme` and the un-actions |
 | `promote.py` | `/promote` `/fullpromote` `/demote` `/tempadmin` |
-| `grouphandler.py` | `/pin` `/unpin` `/setphoto` `/removephoto` `/settitle` `/setdescription` |
+| `grouphandler.py` | `/pin` `/unpin` |
 | `purge.py`, `del_msg.py` | `/purge` `/spurge` `/del` `/deleteall` |
 | `mass_actions.py` | Group-owner / sudo mass actions (`/kickall`, `/banall`, …) with a Yes/No confirmation button |
-| `zombie.py` | `/zombies` cleaner, `/admins`, `/staff` |
+| `adminlist.py` | `/admins`, `/staff`, `/adminlist` |
 | `info.py` | `/info` `/userinfo` `/whois` |
 | `tagall.py` | `/tagall` `/all` `@all` `/utag` `/mention` and tag-stop commands |
-| `funtag_messages.py` | Message pool for fun tags (GM / GN / Hi / life / shayari) |
 | `welcome.py` | Welcome card for new members (`/welcome`) |
 | `vclog.py` | Voice-chat join/leave alerts (`/vclog`) |
 | `kang.py`, `sticker.py` | Sticker pack tools (`/kang`, `/sticker`) |

@@ -52,7 +52,7 @@ Please include:
 
 **In scope**
 
-- Bypassing owner / sudo / admin / auth checks (e.g. a normal user running `/eval`, `/broadcast`, `/gban`, `/restart`)
+- Bypassing owner / sudo / admin / auth checks (e.g. a normal user running `/eval`, `/broadcast`, `/restart`)
 - Leaking `BOT_TOKEN`, `STRING_SESSION`, `MONGO_DB_URI`, `API_HASH`, `ARTISTBOTS_KEY` or cookies through logs, messages or errors
 - Code / command injection (shell, ffmpeg, yt-dlp arguments, Mongo queries)
 - Path traversal or unsafe file handling in downloads, cache or sticker tools
@@ -88,7 +88,7 @@ Please include:
 **Owner power**
 
 - [ ] `OWNER_ID` can run `/eval` and `/exec`, which execute code on your server. Protect that Telegram account like a root login.
-- [ ] Add sudo users (`/addsudo`) only if you fully trust them; sudo users can broadcast, gban, blacklist and restart.
+- [ ] Add sudo users (`/addsudo`) only if you fully trust them; sudo users can broadcast, blacklist and restart.
 
 **Database**
 

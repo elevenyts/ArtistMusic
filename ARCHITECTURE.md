@@ -76,7 +76,7 @@ Extends `PyTgCalls`. Responsible for `play_media`, `pause`, `resume`, `seek_stre
 Search (py-yt-search), URL/playlist parsing, and getting a playable source. See section 4.
 
 ### `MongoDB` — `core/mongo.py`
-Async PyMongo client (database name `ArtistMusic`). Most reads are served from **in-memory caches** (admin lists, auth, chats, language, play mode, gbans, blacklist) and written through to the database. Main collections:
+Async PyMongo client (database name `ArtistMusic`). Most reads are served from **in-memory caches** (admin lists, auth, chats, language, play mode, blacklist) and written through to the database. Main collections:
 
 | Collection | Stores |
 |---|---|
@@ -87,7 +87,7 @@ Async PyMongo client (database name `ArtistMusic`). Most reads are served from *
 | `play`, `forcemode` | Admin-only play mode / force mode per chat |
 | `song_cache`, `cache` | Song → logger-group file reference; misc cache |
 
-Global flags (maintenance, logger on/off, video-play on/off, gban list, blacklist) are also kept here.
+Global flags (maintenance, logger on/off, video-play on/off, blacklist) are also kept here.
 
 ### `Language` — `core/lang.py`
 Loads `locales/*.json` for every code listed in `lang_codes`. `get_merged_lang()` copies English first and overlays the chosen language, so **missing keys fall back to English**. A user's personal language wins over the chat language. The `@lang.language()` decorator puts the dictionary on `message.lang`.
@@ -119,7 +119,7 @@ sequenceDiagram
     participant V as Voice chat
 
     U->>P: /play <name or link>
-    P->>P: checks (blacklist, gban, maintenance, admin-only mode, assistant present)
+    P->>P: checks (blacklist, maintenance, admin-only mode, assistant present)
     P->>Y: search(query) / playlist(url)
     Y-->>P: Track (id, title, duration, thumbnail)
     P->>Q: add(track)
@@ -163,9 +163,9 @@ async def skip_handler(_, m): ...
 
 | Level | How it is enforced |
 |---|---|
-| Everyone | not in `app.bl_users` (blacklist) and not gbanned |
+| Everyone | not in `app.bl_users` (blacklist) |
 | Group admin / authorized user | `helpers/_admins.py` — `admin_check`, `can_manage_vc`; admin list cached and refreshable with `/reload` |
-| Sudo | `app.sudo_filter` — broadcast, gban, blacklist, maintenance, … |
+| Sudo | `app.sudo_filter` — broadcast, blacklist, maintenance, … |
 | Owner | `filters.user(app.owner)` — `/eval`, `/exec`, plus everything above |
 | Group owner / sudo | Mass actions (`/kickall`, `/banall`, …) check chat ownership (or sudo) and ask for Yes/No confirmation |
 

@@ -130,7 +130,6 @@
 ✦ Promote / Demote / Temp Admin
 ✦ Pin / Unpin / Purge / Delete
 ✦ Mass Actions (owner only)
-✦ Zombie (Deleted Acc) Cleaner
 ✦ Welcome Card for New Members
 ✦ VC Join / Leave Alerts (/vclog)
 ✦ User Info Lookup
@@ -353,8 +352,6 @@ docker run -d --env-file .env --name artistmusic artistmusic
 /delsudo     — Remove sudo
 /sudolist    — List sudos
 /broadcast   — Send broadcast
-/gban        — Global ban
-/ungban      — Global unban
 /maintenance — Toggle mode
 /stats       — Bot statistics
 /restart     — Restart bot
@@ -375,21 +372,13 @@ docker run -d --env-file .env --name artistmusic artistmusic
 
 **🛠 Group Manager** *(admins)*
 ```
-/ban /unban /dban /sban
-/tban  <time>  — timed ban
-/mute /unmute
-/tmute <time>  — timed mute
-/kick /kickme
 /promote /fullpromote /demote
 /tempadmin <time>
 /pin /unpin
 /purge /spurge /del
 /deleteall
-/zombies — clean deleted accounts
 /info /userinfo /whois
 /admins /staff
-/setphoto /removephoto
-/settitle /setdescription
 /welcome [on/off]
 /vclog [on/off] — VC join/leave alerts
 /userbotjoin /userbotleave
@@ -414,13 +403,7 @@ docker run -d --env-file .env --name artistmusic artistmusic
 One command, five aliases. Every message carries **6 emojis** — each emoji is a hidden mention of one member, tap it to open that profile. FloodWait is handled automatically: the bot waits, **resends the same batch** (nobody is skipped) and slows down afterwards.
 
 ```
-/gmtag  /gntag  /shayari
-```
-Fun tags — one member per message with a random line.
-
-```
 /tagstop  /tagoff  /ustop  /cancel
-/gmstop /gnstop /shayarioff
 ```
 Stop a running tag session.
 

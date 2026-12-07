@@ -9,7 +9,7 @@
 #
 # Shared helpers for the Artistbots group-manager plugins
 # (actions, promote, mass_actions, del_msg, assisuser, grouphandler,
-#  purge, info, zombie).  This is NOT a plugin - it has no handlers.
+#  purge, info, adminlist).  This is NOT a plugin - it has no handlers.
 # ==========================================================
 
 import datetime as dt

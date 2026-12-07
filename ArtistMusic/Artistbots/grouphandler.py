@@ -7,11 +7,10 @@
 # Channel      : https://t.me/artistbots
 # ==========================================================
 #
-# Plugin   : Group settings (pin / photo / title / description)
+# Plugin   : Pin / unpin
 # Location : ArtistMusic/Artistbots/grouphandler.py
 #
-#   /pin /unpin (reply)  /setphoto (reply to photo)  /removephoto
-#   /settitle <text>     /setdescription <text>   (alias: /setdiscription)
+#   /pin /unpin (reply)
 # ==========================================================
 
 from pyrogram import filters
@@ -62,58 +61,5 @@ async def unpin_message(client, message: Message):
     try:
         await client.unpin_chat_message(message.chat.id, message.reply_to_message.id)
         await message.reply_text("<b>υηᴘɪηηєᴅ! ✅</b>")
-    except RPCError as e:
-        await _fail(message, e)
-
-
-@app.on_message(filters.command("setphoto") & _G)
-async def set_group_photo(client, message: Message):
-    if not await _allowed(client, message, "can_change_info"):
-        return
-    reply = message.reply_to_message
-    if not reply or not reply.photo:
-        return await message.reply_text("<b>ʀєᴘʟʏ ᴛσ ᴧ ᴘʜσᴛσ ᴛσ sєᴛ ɪᴛ ᴧs ɢʀσυᴘ ᴘʜσᴛσ.</b>")
-    try:
-        await client.set_chat_photo(message.chat.id, photo=reply.photo.file_id)
-        await message.reply_text("<b>ɢʀσυᴘ ᴘʜσᴛσ υᴘᴅᴧᴛєᴅ! ✅</b>")
-    except RPCError as e:
-        await _fail(message, e)
-
-
-@app.on_message(filters.command("removephoto") & _G)
-async def remove_group_photo(client, message: Message):
-    if not await _allowed(client, message, "can_change_info"):
-        return
-    try:
-        await client.delete_chat_photo(message.chat.id)
-        await message.reply_text("<b>ɢʀσυᴘ ᴘʜσᴛσ ʀєϻσᴠєᴅ! ✅</b>")
-    except RPCError as e:
-        await _fail(message, e)
-
-
-@app.on_message(filters.command("settitle") & _G)
-async def set_group_title(client, message: Message):
-    if not await _allowed(client, message, "can_change_info"):
-        return
-    if len(message.command) < 2:
-        return await message.reply_text("<b>υsᴧɢє:</b> <code>/settitle ηєᴡ ᴛɪᴛʟє</code>")
-    title = message.text.split(None, 1)[1]
-    try:
-        await client.set_chat_title(message.chat.id, title)
-        await message.reply_text(f"<b>ᴛɪᴛʟє ᴄʜᴧηɢєᴅ ᴛσ:</b> {esc(title)}")
-    except RPCError as e:
-        await _fail(message, e)
-
-
-@app.on_message(filters.command(["setdescription", "setdiscription"]) & _G)
-async def set_group_description(client, message: Message):
-    if not await _allowed(client, message, "can_change_info"):
-        return
-    if len(message.command) < 2:
-        return await message.reply_text("<b>υsᴧɢє:</b> <code>/setdescription ᴛєxᴛ</code>")
-    desc = message.text.split(None, 1)[1]
-    try:
-        await client.set_chat_description(message.chat.id, desc)
-        await message.reply_text("<b>ᴅєsᴄʀɪᴘᴛɪση υᴘᴅᴧᴛєᴅ! ✅</b>")
     except RPCError as e:
         await _fail(message, e)

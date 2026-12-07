@@ -67,6 +67,17 @@ async def _start_callback(_, query: types.CallbackQuery):
             pass
 
 
+@app.on_callback_query(filters.regex("^support_menu$") & ~app.bl_users)
+@lang.language()
+@safe_callback
+async def _support_menu_callback(_, query: types.CallbackQuery):
+    """Support button on start message - show Channel / Support / Source / Back."""
+    await query.answer()
+    await query.edit_message_reply_markup(
+        reply_markup=buttons.support_markup(query.lang)
+    )
+
+
 @app.on_callback_query(filters.regex("cancel_dl") & ~app.bl_users)
 @lang.language()
 @safe_callback
@@ -499,7 +510,7 @@ async def _help(_, query: types.CallbackQuery):
     help_text = (
         buttons.help_text(query.lang, category)
         or query.lang.get(f"help_{category}")
-        or query.lang["help_admins"]
+        or query.lang["help_menu"]
     )
     
     try:

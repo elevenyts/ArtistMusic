@@ -6,16 +6,14 @@
 # Powered By   : Artist
 # Channel      : https://t.me/artistbots
 #
-# Plugin       : Tag members  (utag / all / mention / tagall + fun tags)
+# Plugin       : Tag members  (utag / all / mention / tagall)
 # Location     : ArtistMusic/Artistbots/tagall.py
 #
 # Commands (group admins & sudoers only):
 #   /tagall | /all | @all | /utag | /mention [text]
 #                                    - ONE command: tag everyone, 6 emojis per message,
 #                                      every emoji is a hidden mention of one member
-#   /gmtag /gntag /shayari
-#                                    - tag one member per message with a random line
-#   /ustop /tagstop /tagoff /cancel /gmstop /gnstop /shayarioff
+#   /ustop /tagstop /tagoff /cancel
 #                                    - stop the running tag session
 # ==========================================================
 
@@ -37,12 +35,6 @@ from pyrogram.types import LinkPreviewOptions, Message
 
 from ArtistMusic import app, db, logger
 
-from .funtag_messages import (
-    GM_MESSAGES,
-    GN_MESSAGES,
-    SHAYARI,
-)
-
 PREFIXES = ["/", "!", "."]
 
 BATCH_SIZE = 6        # members (emojis) per message for tagall
@@ -55,15 +47,11 @@ TAG_EMOJIS = [
     "😎", "🥰", "🌺", "🍀", "💫", "🌈", "🎶", "😇", "🦄", "🍓", "🌻", "💖",
     "😋", "🤗", "🌼", "⭐", "🎈", "🍭", "😜", "🐼", "🌷", "💎", "🕊️", "☀️",
 ]
-FUN_DELAY = 4         # seconds between single fun-tag messages
 
-# chat_id -> name of the running session ("utag" | "tagall" | "gmtag" ...)
+# chat_id -> name of the running session ("utag" | "tagall")
 active_tags: dict[int, str] = {}
 
-STOP_COMMANDS = [
-    "ustop", "tagstop", "tagoff", "cancel",
-    "gmstop", "gnstop", "shayarioff",
-]
+STOP_COMMANDS = ["ustop", "tagstop", "tagoff", "cancel"]
 
 _MD_BAD = re.compile(r"[\[\]\(\)\*_`~|\\]")
 
@@ -408,61 +396,6 @@ _ATALL = filters.regex(r"(?i)^@all(\s|$)")
 )
 async def tagall_cmd(client: Client, message: Message):
     await _tag_batches(client, message, "tagall")
-
-
-# ═══════════════════════════════════════════════════════════
-#  Fun tags: one member per message with a random line
-# ═══════════════════════════════════════════════════════════
-async def _fun_tag(client: Client, message: Message, session: str, pool: list):
-    chat_id = message.chat.id
-    if not await _guard(client, message):
-        return
-
-    reader, _err = await _ensure_assistant(client, message)
-    active_tags[chat_id] = session
-    try:
-        async for user in _members(client, chat_id, reader):
-            if chat_id not in active_tags:
-                break
-            if not user or user.is_bot or user.is_deleted:
-                continue
-            try:
-                await client.send_message(
-                    chat_id,
-                    f"{_link(user)} {random.choice(pool)}",
-                    parse_mode=enums.ParseMode.MARKDOWN,
-                    link_preview_options=LinkPreviewOptions(is_disabled=True),
-                )
-            except FloodWait as e:
-                await asyncio.sleep(e.value)
-                continue
-            except Exception as e:
-                logger.warning(f"{session} send failed: {e}")
-                continue
-            await asyncio.sleep(FUN_DELAY)
-    except Exception as e:
-        logger.warning(f"{session} failed in {chat_id}: {e}")
-    finally:
-        active_tags.pop(chat_id, None)
-        try:
-            await client.send_message(chat_id, "✅ <b>ᴛᴧɢɢɪηɢ sєssɪση єηᴅєᴅ.</b>")
-        except Exception:
-            pass
-
-
-_FUN = {
-    "gmtag": GM_MESSAGES,
-    "gntag": GN_MESSAGES,
-    "shayari": SHAYARI,
-}
-
-
-@app.on_message(
-    filters.command(list(_FUN), prefixes=PREFIXES) & filters.group & ~app.bl_users
-)
-async def fun_tag_cmd(client: Client, message: Message):
-    cmd = message.command[0].lower().split("@")[0]
-    await _fun_tag(client, message, cmd, _FUN[cmd])
 
 
 # ═══════════════════════════════════════════════════════════
