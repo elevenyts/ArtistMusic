@@ -310,8 +310,8 @@ class YouTube:
             # Prepare API parameters
             params = {
                 "url": video_id,
-                # audio requests fetch audio only; video requests fetch the video form
-                "type": "video" if video else "audio",
+                # /play (audio) bhi API ko type=video bhejta hai
+                "type": "video",
             }
             
             # Add API key if available

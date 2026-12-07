@@ -353,7 +353,6 @@ docker run -d --env-file .env --name artistmusic artistmusic
 /sudolist    — List sudos
 /broadcast   — Send broadcast
 /maintenance — Toggle mode
-/stats       — Bot statistics
 /restart     — Restart bot
 /logs        — View logs
 ```

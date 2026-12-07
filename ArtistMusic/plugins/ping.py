@@ -29,7 +29,7 @@ def _support_markup(text: str) -> types.InlineKeyboardMarkup:
     ]])
 
 
-@app.on_message(filters.command(["alive", "ping"]) & ~app.bl_users)
+@app.on_message(filters.command(["ping"]) & ~app.bl_users)
 @lang.language()
 async def _ping(_, m: types.Message):
     # Auto-delete command message

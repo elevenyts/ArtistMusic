@@ -98,7 +98,7 @@ Every `.py` file here is loaded automatically at startup.
 | **Playback** | `play.py` (play / vplay / cplay + force variants), `pause.py`, `resume.py`, `skip.py`, `stop.py` (`/end`, `/stop`), `seek.py`, `loop.py`, `shuffle.py`, `queue.py`, `autoplay.py`, `autoleave.py`, `channelplay.py` |
 | **Access control** | `auth.py` (`/auth`, `/unauth`, `/authlist`, `/reload`), `sudoers.py`, `blacklist.py` |
 | **Owner & maintenance** | `broadcast.py`, `maintenance.py`, `restart.py` (`/restart`, `/logs`, `/update`, `/logger`), `eval.py` (`/eval`, `/exec`), `leave.py`, `groupdata.py` |
-| **Info & utility** | `start.py` (`/start`, `/help`, `/playmode`, `/settings`), `ping.py` (`/ping`, `/alive`), `stats.py`, `active.py` (`/ac`, `/activevc`), `bots.py` (`/bots`), `link.py`, `userid.py` (`/id`) |
+| **Info & utility** | `start.py` (`/start`, `/help`, `/playmode`, `/settings`), `ping.py` (`/ping`), `active.py` (`/ac`, `/activevc`), `bots.py` (`/bots`), `link.py`, `userid.py` (`/id`) |
 | **Events & background** | `callbacks.py` (button presses), `iquery.py` (inline queries), `new_chat.py` (bot added to / removed from a chat, `/link`), `adminmention.py` (`@admin` call), `misc.py` (maintenance-mode gate, voice-chat watcher, auto-leave and play-time background tasks) |
 
 ### `Artistbots/` — group manager & fun tools

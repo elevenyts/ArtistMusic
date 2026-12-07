@@ -26,7 +26,7 @@ class MutableUserFilter(pyrogram.filters.Filter, set):
     Plain `pyrogram.filters.user()` only supports being called as a
     filter — it has no `.add()`, `.discard()`, `.update()`, `in`, or
     `len()`. This project's plugins (blacklist.py, sudoers.py,
-    stats.py, start.py, __main__.py) all treat `app.bl_users` and
+    start.py, __main__.py) all treat `app.bl_users` and
     `app.sudo_filter` as if they were sets, so we give them a real
     set underneath a real filter.
     """
