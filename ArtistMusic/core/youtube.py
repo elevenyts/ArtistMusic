@@ -125,6 +125,8 @@ class YouTube:
         if force:
             try:
                 await db.delete_song_cache(video_id, video=video)
+                if not video:
+                    await db.delete_song_cache(video_id, video=True)
             except Exception as e:
                 logger.debug(f"Could not clear logger cache entry for {video_id}: {e}")
         return removed
@@ -287,9 +289,9 @@ class YouTube:
         DOWNLOAD_DIR = "downloads"
         os.makedirs(DOWNLOAD_DIR, exist_ok=True)
         
-        # Set file extension based on type
-        file_ext = ".mp4" if video else ".mp3"
-        file_path = os.path.join(DOWNLOAD_DIR, f"{video_id}{file_ext}")
+        # API hamesha video file deta hai, isliye /play aur /vplay dono .mp4 use karte hain.
+        # /play me VC pe video band rehta hai (core/calls.py -> video_flags=IGNORE)
+        file_path = os.path.join(DOWNLOAD_DIR, f"{video_id}.mp4")
 
         # Check if already downloaded
         if os.path.exists(file_path):
@@ -364,7 +366,8 @@ class YouTube:
                         return None
 
                     # Download to a temp file; only moved to final path after validation
-                    tmp_path = file_path + ".part"
+                    # /play aur /vplay saath chalein toh dono ki temp file alag rahe
+                    tmp_path = f"{file_path}.{'v' if video else 'a'}.part"
                     with open(tmp_path, "wb") as f:
                         async for chunk in response.content.iter_chunked(65536):  # 64KB chunks
                             f.write(chunk)
@@ -722,7 +725,12 @@ class YouTube:
         if not config.LOGGER_ID or not db.is_logger_cache():
             return None
 
-        cached = await db.get_song_cache(video_id, video=video)
+        # /play bhi video wali cache copy use kar sakta hai
+        cache_video = True
+        cached = await db.get_song_cache(video_id, video=True)
+        if not cached and not video:
+            cache_video = False
+            cached = await db.get_song_cache(video_id, video=False)
         if not cached:
             return None
 
@@ -733,7 +741,8 @@ class YouTube:
             return None
 
         os.makedirs("downloads", exist_ok=True)
-        file_path = f"downloads/{video_id}.{'mp4' if video else 'mp3'}"
+        # audio-only copy ko .mp4 naam nahi dete, warna /vplay usko video samajh lega
+        file_path = f"downloads/{video_id}.{'mp4' if cache_video else 'm4a'}"
 
         # Disk pe already hai (same session mein dobaara play hua)
         if os.path.exists(file_path) and os.path.getsize(file_path) > 0:
@@ -755,7 +764,7 @@ class YouTube:
                 if self.is_bad_media_file(downloaded):
                     logger.warning(f"⚠️ [CACHE] Logger copy of {video_id} is broken — clearing it")
                     os.remove(downloaded)
-                    await db.delete_song_cache(video_id, video=video)
+                    await db.delete_song_cache(video_id, video=cache_video)
                     return None
                 logger.info(f"✅ [CACHE] Served {video_id} instantly from logger group")
                 return downloaded
@@ -780,14 +789,14 @@ class YouTube:
                     if media_obj:
                         # Naya fresh file_id mil gaya — update karo MongoDB mein
                         fresh_file_id = media_obj.file_id
-                        await db.set_song_cache(video_id, fresh_file_id, message_id, video=video)
+                        await db.set_song_cache(video_id, fresh_file_id, message_id, video=cache_video)
                         logger.info(f"🔄 [CACHE] Refreshed file_id for {video_id}, downloading...")
                         downloaded = await app.download_media(fresh_file_id, file_name=file_path)
                         if downloaded and os.path.exists(downloaded) and os.path.getsize(downloaded) > 0:
                             if self.is_bad_media_file(downloaded):
                                 logger.warning(f"⚠️ [CACHE] Logger copy of {video_id} is broken — clearing it")
                                 os.remove(downloaded)
-                                await db.delete_song_cache(video_id, video=video)
+                                await db.delete_song_cache(video_id, video=cache_video)
                                 return None
                             logger.info(f"✅ [CACHE] Served {video_id} via refreshed file_id")
                             return downloaded
@@ -801,7 +810,7 @@ class YouTube:
         # Dono attempts fail — ab cache delete karo aur fresh YouTube download hoga
         # NOTE: Yeh tab hi hoga jab logger group ka message delete ho gaya ho
         logger.warning(f"⚠️ [CACHE] Both attempts failed for {video_id} — clearing stale cache entry")
-        await db.delete_song_cache(video_id, video=video)
+        await db.delete_song_cache(video_id, video=cache_video)
         return None
 
     async def cache_to_logger(self, video_id: str, file_path: str, video: bool = False) -> None:
@@ -815,6 +824,9 @@ class YouTube:
         # Logger cache is OFF by default (toggle with /loggercache on)
         if not config.LOGGER_ID or not db.is_logger_cache():
             return
+
+        # .mp4 file video hi hai (chahe /play se aayi ho), usko video cache me rakho
+        video = video or file_path.endswith(".mp4")
 
         # Same track ka upload already chal raha ho toh dobara mat karo
         # (download task + preload task dono is function ko call karte hain)
