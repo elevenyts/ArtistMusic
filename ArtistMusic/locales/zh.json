@@ -151,7 +151,7 @@
   "help_mass": "<b>💣  批量操作</b>\n\n<blockquote><i>只有群主可以确认这些操作。</i>\n\n▸  /kickall — 踢出所有成员\n▸  /banall — 封禁所有成员\n▸  /unbanall — 解封所有被封禁的用户\n▸  /muteall — 禁言所有成员\n▸  /unmuteall — 解除所有被禁言用户的禁言\n▸  /unpinall — 取消置顶所有消息</blockquote>",
   "help_clean": "<b>🧹  清理命令</b>\n\n<blockquote>▸  /purge — 回复一条消息，删除从该消息到现在的所有内容\n▸  /spurge — 静默清理\n▸  /del — 回复消息以删除\n▸  /deleteall — 删除群组的所有消息 (仅限群主)</blockquote>",
   "help_tag": "<b>📣  标记命令</b>\n\n<blockquote>▸  /tagall /all @all [text] — 提及所有成员（每条消息 6 个表情）\n\n<b>停止：</b>\n▸  /ustop /tagstop /tagoff /cancel — 停止 utag / tagall</blockquote>",
-  "help_sticker": "<b>🎴  贴纸命令</b>\n\n<blockquote>▸  /kang — 回复贴纸，将其整个贴纸包复制给你\n▸  /sticker — 回复贴纸，用这一张贴纸创建贴纸包\n\n<i>贴纸包名称：你的名字 + by Artistbots\n如果你已有贴纸包，机器人会询问：使用同一个还是新建贴纸包。</i></blockquote>",
+  "help_sticker": "<b>🎴  贴纸命令</b>\n\n<blockquote>▸  /pack — 回复贴纸，将其整个贴纸包复制给你\n▸  /sticker — 回复贴纸，用这一张贴纸创建贴纸包\n\n<i>贴纸包名称：你的名字 + by Artistbots\n如果你已有贴纸包，机器人会询问：使用同一个还是新建贴纸包。</i></blockquote>",
   "help_assistant": "<b>🤖  助手命令</b>\n\n<blockquote>▸  /userbotjoin — 将助手添加到此群组\n▸  /userbotleave — 将助手从此群组移除\n\n<i>机器人需要拥有邀请用户权限的管理员身份。</i></blockquote>",
   "help_misc": "<b>✨  附加命令</b>\n\n<blockquote>▸  /info [user] — 用户信息 (也可用 /userinfo /whois)\n▸  /id — 显示你的 ID 和聊天 ID\n▸  /welcome [on/off] — 新成员欢迎卡片\n▸  /link — 获取当前曲目的流链接\n▸  /autoplay — 开启/关闭自动播放\n▸  /playmode — 播放与管理员模式设置\n▸  /autoleave — 助手自动退出\n▸  /bots — 列出群组中的机器人\n▸  /groupdata — 群组信息",
   "help": "帮助",

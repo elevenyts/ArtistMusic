@@ -16,7 +16,7 @@
 #       If the user already has a /sticker pack of the same type, the bot
 #       asks:  add to the same pack  /  create a new pack.
 #
-# Shared helpers live in kang.py.
+# Shared helpers live in pack.py.
 # ==========================================================
 
 import secrets
@@ -35,7 +35,7 @@ from pyrogram.types import (
 
 from ArtistMusic import app, logger
 
-from .kang import (
+from .pack import (
     MAX_STICKERS,
     mem_packs,
     PREFIXES,

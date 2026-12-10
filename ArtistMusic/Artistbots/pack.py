@@ -7,10 +7,10 @@
 # Channel      : https://t.me/artistbots
 #
 # Plugin       : Kang  (copy a whole sticker pack to the user)
-# Location     : ArtistMusic/Artistbots/kang.py
+# Location     : ArtistMusic/Artistbots/pack.py
 #
 # Command:
-#   /kang  (reply to any sticker)
+#   /pack  (reply to any sticker)
 #       -> duplicates the WHOLE sticker pack of that sticker into a new pack
 #          owned by the user who ran the command.
 #          Pack title : "<User name> by Artistbots"
@@ -252,7 +252,7 @@ def _progress_cb(msg: Message):
 
 
 # ═══════════════════════════════════════════════════════════
-#  /kang
+#  /pack
 # ═══════════════════════════════════════════════════════════
 async def _fetch_set(client, set_name: str):
     return await invoke(
@@ -274,9 +274,9 @@ def _emoji_map(sset) -> dict:
 
 
 @app.on_message(
-    filters.command(["kang"], prefixes=PREFIXES) & ~app.bl_users
+    filters.command(["pack"], prefixes=PREFIXES) & ~app.bl_users
 )
-async def kang_cmd(client, message: Message):
+async def pack_cmd(client, message: Message):
     user = message.from_user
     if not user:
         return
@@ -285,7 +285,7 @@ async def kang_cmd(client, message: Message):
     sticker = replied.sticker if replied else None
     if not sticker:
         return await message.reply_text(
-            "<b>ʀєᴘʟʏ ᴛσ ᴧ sᴛɪᴄᴋєʀ ᴡɪᴛʜ</b> <code>/kang</code> "
+            "<b>ʀєᴘʟʏ ᴛσ ᴧ sᴛɪᴄᴋєʀ ᴡɪᴛʜ</b> <code>/pack</code> "
             "<b>ᴛσ ᴄσᴘʏ ɪᴛs ᴡʜσʟє ᴘᴧᴄᴋ.</b>"
         )
 
@@ -301,7 +301,7 @@ async def kang_cmd(client, message: Message):
     try:
         sset = await _fetch_set(client, sticker.set_name)
     except Exception as e:
-        logger.warning(f"kang get set failed: {e}")
+        logger.warning(f"pack get set failed: {e}")
         return await status.edit_text(f"❌ <b>ᴄσυʟᴅη'ᴛ ʀєᴧᴅ ᴛʜє ᴘᴧᴄᴋ.</b>\n{friendly_error(e)}")
 
     docs = list(sset.documents or [])
@@ -338,7 +338,7 @@ async def kang_cmd(client, message: Message):
             progress=_progress_cb(status),
         )
     except Exception as e:
-        logger.warning(f"kang create failed for {user.id}: {e}")
+        logger.warning(f"pack create failed for {user.id}: {e}")
         return await status.edit_text(f"❌ <b>ғᴧɪʟєᴅ ᴛσ ᴄʀєᴧᴛє ᴘᴧᴄᴋ.</b>\n{friendly_error(e)}")
 
     total = min(len(items), MAX_STICKERS)
